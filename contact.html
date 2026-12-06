@@ -172,34 +172,42 @@
         <div class="col-lg-7 mb-5">
           <div class="contact-form">
             <div id="success"></div>
-            <form name="sentMessage" id="contactForm" novalidate="novalidate">
+            <form name="sentMessage" id="contactForm" action="https://formspree.io/f/myewvdev" method="post" accept-charset="UTF-8" novalidate="novalidate">
               <div class="control-group">
+                <label class="sr-only" for="name">Your Name</label>
                 <input
                   type="text"
                   class="form-control"
                   id="name"
+                  name="name"
                   placeholder="Your Name"
+                  autocomplete="name"
                   required="required"
                   data-validation-required-message="Please enter your name"
                 />
                 <p class="help-block text-danger"></p>
               </div>
               <div class="control-group">
+                <label class="sr-only" for="email">Your Email</label>
                 <input
                   type="email"
                   class="form-control"
                   id="email"
+                  name="email"
                   placeholder="Your Email"
+                  autocomplete="email"
                   required="required"
                   data-validation-required-message="Please enter your email"
                 />
                 <p class="help-block text-danger"></p>
               </div>
               <div class="control-group">
+                <label class="sr-only" for="subject">Subject</label>
                 <input
                   type="text"
                   class="form-control"
                   id="subject"
+                  name="subject"
                   placeholder="Subject"
                   required="required"
                   data-validation-required-message="Please enter a subject"
@@ -207,10 +215,12 @@
                 <p class="help-block text-danger"></p>
               </div>
               <div class="control-group">
+                <label class="sr-only" for="message">Your Message</label>
                 <textarea
                   class="form-control"
                   rows="6"
                   id="message"
+                  name="message"
                   placeholder="Your Message"
                   required="required"
                   data-validation-required-message="Please enter your message"
