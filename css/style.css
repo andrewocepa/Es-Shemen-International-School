@@ -10260,9 +10260,41 @@ body { color: var(--es-text); }
 @media (max-width: 991.98px) {
   .es-footer__top { grid-template-columns: 1fr 1fr; gap: 2rem; }
 }
+/* Phones: brand on top, the two link lists side by side, contact rows as easy tap targets. */
 @media (max-width: 575.98px) {
+  .es-footer__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.25rem; row-gap: 2rem;
+    padding: 3rem 0 2rem;
+  }
+  .es-footer__brand,
+  .es-footer__col:last-child { grid-column: 1 / -1; }
+  .es-footer__brand p { font-size: .95rem; margin-bottom: 0; }
+  .es-footer__social { gap: .7rem; }
+  .es-footer__social a { width: 44px; height: 44px; }
+  .es-footer h4 { font-size: .95rem; margin-bottom: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+  .es-footer__links li { margin-bottom: 0; }
+  .es-footer__links a {
+    display: flex; align-items: flex-start; gap: .45rem;
+    padding: .4rem 0; font-size: .95rem; line-height: 1.35;
+  }
+  .es-footer__links a:hover { gap: .45rem; }
+  .es-footer__contact { display: grid; gap: .6rem; }
+  .es-footer__contact li {
+    margin: 0; padding: .8rem .95rem; align-items: center;
+    border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+    background: rgba(255,255,255,.05);
+  }
+  .es-footer__contact i { margin-top: 0; width: 1.1rem; text-align: center; flex-shrink: 0; }
+  .es-footer__contact a, .es-footer__contact span { min-width: 0; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.5; }
+  .es-footer__bar {
+    flex-direction: column; align-items: center; gap: .35rem;
+    justify-content: center; text-align: center; font-size: .82rem;
+    padding: 1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 359.98px) {
   .es-footer__top { grid-template-columns: 1fr; }
-  .es-footer__bar { justify-content: center; text-align: center; }
 }
 
 /* footer text-colour hardening (overrides global p{color}) */
