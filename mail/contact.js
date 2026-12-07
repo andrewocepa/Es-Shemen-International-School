@@ -46,7 +46,7 @@ $(function () {
                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message
                         ? xhr.responseJSON.message
                         : xhr.status === 0
-                            ? "The message service could not be reached. Please make sure the website is hosted through a PHP-enabled server."
+                            ? "We couldn't reach our message service. Please check your internet connection and try again, or email us at esshemen22@gmail.com."
                             : "Sorry " + name + ", we could not send your message. Please try again later.";
                     $('#success > .alert-danger').append($('<strong>').text(errorMessage));
                     $('#success > .alert-danger').append('</div>');

@@ -566,24 +566,24 @@
             </div>
 
             <div class="isotope-card col-sm-4 all library">
-            <a href="img/readingtime/readingtime_17.jpg" data-fancybox="library">
-              <img src="img/readingtime/readingtime_17.jpg" alt="Image" class="img-fluid">
+            <a href="img/readingtime/MiddleSchool.jpg" data-fancybox="library">
+              <img src="img/readingtime/MiddleSchool.jpg" alt="Image" class="img-fluid">
               
             </a>
       
             </div>
 
             <div class="isotope-card col-sm-4 all library">
-            <a href="img/readingtime/readingtime_18.jpg" data-fancybox="library">
-              <img src="img/readingtime/readingtime_18.jpg" alt="Image" class="img-fluid">
+            <a href="img/Hero%20Section/HS18.jpg" data-fancybox="library">
+              <img src="img/Hero%20Section/HS18.jpg" alt="Image" class="img-fluid">
               
             </a>
       
             </div>
 
             <div class="isotope-card col-sm-4 all library">
-            <a href="img/readingtime/readingtime_18.jpg" data-fancybox="library">
-              <img src="img/readingtime/readingtime_18.jpg" alt="Image" class="img-fluid">
+            <a href="img/readingtime/readingtime_9.jpg" data-fancybox="library">
+              <img src="img/readingtime/readingtime_9.jpg" alt="Image" class="img-fluid">
               
             </a>
       
@@ -657,7 +657,7 @@
             </div>
 
             <!-- Event gallery images are added below before Isotope initializes. -->
-+            <script>
+            <script>
     (function () {
       var eventImages = {
         career: ["CD1.jpeg","CD2.jpeg","CD3.jpeg","CD4.jpeg","CD5.jpeg","CD6.jpeg","CD7.jpeg","CD8.jpeg","CD9.jpeg","CD10.jpeg","CD11.jpeg","CD12.jpeg","CD13.jpeg","CD14.jpeg","CD15.jpeg","CD16.jpeg","CD17.jpeg","CD18.jpeg","CD19.jpeg","CD20.jpeg","CD21.jpeg","CD22.jpeg","CD23.jpeg","CD24.jpeg","CD25.jpeg","CD26.jpeg","CD27.jpeg","CD28.jpeg","CD29.jpeg","CD30.jpeg","CD31.jpeg","CD32.jpeg","CD34.jpeg","CD35.jpeg","CD36.jpeg"],
@@ -837,7 +837,7 @@
     <div class="container">
       <div class="es-footer__bar">
         <span>&copy; <span id="es-year">2025</span> Es Shemen International School. All rights reserved.</span>
-        <span>Designed &amp; developed by <a href="https://kakebetechnologies.com" target="_blank" rel="noopener">Kakebe Technologies</a></span>
+        <span>Designed &amp; developed by <a>Andrew Ocepa</a></span>
       </div>
     </div>
   </footer>
@@ -863,7 +863,8 @@
     <script defer src="js/main.js"></script>
 
     <script>
-    $(document).ready(function() {
+    // jQuery and Isotope load with defer, so wait for them before wiring up the filters.
+    document.addEventListener('DOMContentLoaded', function() {
         // Initialize Isotope
         var $grid = $('.grid').isotope({
             itemSelector: '.isotope-card',
@@ -882,10 +883,17 @@
             $grid.isotope({ filter: filterValue });
         });
 
-        // Layout Isotope after all images have loaded
-        $grid.imagesLoaded().progress(function() {
-            $grid.isotope('layout');
+        // Re-layout as each photo finishes loading (the imagesLoaded plugin is not included on this site).
+        var layoutQueued = false;
+        function queueLayout() {
+            if (layoutQueued) return;
+            layoutQueued = true;
+            requestAnimationFrame(function() { layoutQueued = false; $grid.isotope('layout'); });
+        }
+        $grid.find('img').each(function() {
+            if (!this.complete) $(this).one('load error', queueLayout);
         });
+        $(window).on('load', queueLayout);
     });
     </script>
 
